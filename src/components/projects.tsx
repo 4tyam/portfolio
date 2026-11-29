@@ -1,17 +1,35 @@
 "use client";
 
+import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 
+const dynaPuff = localFont({
+  src: "../fonts/DynaPuff_500Medium.ttf",
+  weight: "500",
+  display: "swap",
+});
+
 interface Project {
   title: string;
+  titleClassName?: string;
   description: string;
   link?: string;
   image: string;
+  imageBorder?: boolean;
   featured?: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    title: "everyday",
+    titleClassName: dynaPuff.className,
+    description: "a photo diary with a calendar and shared collections",
+    link: "https://geteveryday.app/",
+    image: "/project/everyday-hero-light.webp",
+    imageBorder: true,
+    featured: true,
+  },
   {
     title: "HyperEdit",
     description: "edit images like a photoshop pro",
@@ -24,7 +42,7 @@ export const projects: Project[] = [
     description: "chat with every ai model",
     link: "https://aipg.vercel.app/",
     image: "/project/aipg.png",
-    featured: true,
+    featured: false,
   },
   {
     title: "ReviewBlocks",
@@ -57,7 +75,9 @@ export default function Projects({ featured }: ProjectsProps) {
         <div key={project.title} className="group relative">
           <div className="flex flex-col md:flex-row gap-4 md:gap-6 items-center">
             <div className="flex-1 order-2 md:order-1 w-full md:w-auto text-center sm:text-left">
-              <h2 className="text-xl sm:text-2xl font-medium hover:text-foreground/70 transition-colors inline-block">
+              <h2
+                className={`text-xl sm:text-2xl font-medium hover:text-foreground/70 transition-colors inline-block ${project.titleClassName ?? ""}`}
+              >
                 {project.title}
               </h2>
               <p className="text-sm sm:text-base text-foreground/80 max-w-xl mt-0.5 mx-auto px-4 sm:px-0">
@@ -78,7 +98,7 @@ export default function Projects({ featured }: ProjectsProps) {
             </div>
 
             <div
-              className="relative w-full md:w-[48%] aspect-[2946/1780] overflow-hidden rounded-lg order-1 md:order-2 mb-4 md:mb-0" // crop ratio mac (1473/889)
+              className={`relative w-full md:w-[48%] aspect-[2946/1780] overflow-hidden rounded-lg order-1 md:order-2 mb-4 md:mb-0${project.imageBorder ? " ring-1 ring-gray-200/70" : ""}`}
             >
               <Image
                 src={project.image}
