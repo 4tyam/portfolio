@@ -17,7 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aty.am"),
-  title: "aditya atyam",
+  title: {
+    default: "aditya atyam",
+    template: "%s · aditya atyam",
+  },
   description: "building stuff",
   icons: {
     icon: "/favicon.ico",
@@ -50,17 +53,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <head></head>
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen h-full flex flex-col overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col overflow-x-hidden font-sans antialiased`}
       >
         <Header />
-        <main className="flex-1 flex flex-col w-full">
-          {children}
-          <Analytics />
-        </main>
+        <main className="flex w-full flex-1 flex-col">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
