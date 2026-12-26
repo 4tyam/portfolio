@@ -61,7 +61,6 @@ export const projects: Project[] = [
   {
     title: "ReviewBlocks",
     description: "read reviews and choose your electives better",
-    link: "https://reviewblocks.com",
     image: "/project/reviewblocks.png",
   },
   {
