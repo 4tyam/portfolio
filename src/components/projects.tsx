@@ -49,7 +49,7 @@ export const projects: Project[] = [
     icon: <HyperEditBolt className="h-[0.95em] w-auto" />,
     description: "edit images like a photoshop pro",
     link: "https://hyperedit.co",
-    image: "/project/hyperedit-2.png",
+    image: "/project/hyperedit-demo.png",
     featured: true,
   },
   {
